@@ -70,6 +70,7 @@ LaserscanMerger::LaserscanMerger() : Node("laserscan_multi_merger")
 	this->declare_parameter("angle_min", -3.14);
 	this->declare_parameter("angle_max", 3.14);
 	this->declare_parameter("angle_increment", 0.0058);
+	this->declare_parameter("time_increment", 0.00003101106995018199);
 	this->declare_parameter("scan_time", 0.0);
 	this->declare_parameter("range_min", 0.0);
 	this->declare_parameter("range_max", 25.0);
@@ -81,6 +82,7 @@ LaserscanMerger::LaserscanMerger() : Node("laserscan_multi_merger")
 	this->get_parameter("angle_min", angle_min);
 	this->get_parameter("angle_max", angle_max);
 	this->get_parameter("angle_increment", angle_increment);
+	this->get_parameter("time_increment", time_increment);
 	this->get_parameter("scan_time", scan_time);
 	this->get_parameter("range_min", range_min);
 	this->get_parameter("range_max", range_max);
@@ -94,7 +96,7 @@ LaserscanMerger::LaserscanMerger() : Node("laserscan_multi_merger")
 	this->laserscan_topic_parser();
 
 	point_cloud_publisher_ = this->create_publisher<sensor_msgs::msg::PointCloud2>(cloud_destination_topic.c_str(), rclcpp::SensorDataQoS());
-	laser_scan_publisher_ = this->create_publisher<sensor_msgs::msg::LaserScan>(scan_destination_topic.c_str(), rclcpp::SensorDataQoS());
+	laser_scan_publisher_ = this->create_publisher<sensor_msgs::msg::LaserScan>(scan_destination_topic.c_str(), 10);
 }
 
 rcl_interfaces::msg::SetParametersResult LaserscanMerger::reconfigureCallback(const std::vector<rclcpp::Parameter> &parameters)
